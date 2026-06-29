@@ -1,91 +1,43 @@
-// document
-//   .getElementById("securityHeader")
-//   .addEventListener("click", updateSecurity);
-
-function updateProblem(feature) {
- 
-  var id = ["security", "privacy", "encryption", "centralized"];
-  for (var i = 0; i < id.length; i++) {
-    if (id[i] === feature) {
-      if (
-        document.getElementById(feature + "Icon").classList.contains("rotate")
-      ) {
-        document.getElementById(feature + "Icon").classList.add("revert");
-        document.getElementById(feature + "Icon").classList.remove("rotate");
+/**
+ * Generic accordion toggle for collapsible sections.
+ * Closes all sibling items and toggles the rotate/revert icon on the active one.
+ *
+ * @param {string} feature  - The base ID of the clicked item (e.g. "security").
+ * @param {string[]} ids    - All sibling base IDs in the same accordion group.
+ */
+function toggleAccordion(feature, ids) {
+  for (var i = 0; i < ids.length; i++) {
+    var icon = document.getElementById(ids[i] + "Icon");
+    if (ids[i] === feature) {
+      if (icon.classList.contains("rotate")) {
+        icon.classList.add("revert");
+        icon.classList.remove("rotate");
       } else {
-        document.getElementById(feature + "Icon").classList.add("rotate");
-        document.getElementById(feature + "Icon").classList.remove("revert");
+        icon.classList.add("rotate");
+        icon.classList.remove("revert");
       }
-
       continue;
-    } else {
-      document.getElementById(id[i]).classList.remove("show");
-      if (
-        document.getElementById(id[i] + "Icon").classList.contains("rotate")
-      ) {
-        document.getElementById(id[i] + "Icon").classList.remove("rotate");
-        document.getElementById(id[i] + "Icon").classList.add("revert");
-      }
+    }
+    document.getElementById(ids[i]).classList.remove("show");
+    if (icon.classList.contains("rotate")) {
+      icon.classList.remove("rotate");
+      icon.classList.add("revert");
     }
   }
 }
 
+var problemIds = ["security", "privacy", "encryption", "centralized"];
+var whyIds = ["whyReplacement", "whySecurity", "whyEncryption", "whyDecentralization"];
+var interoperabilityIds = ["signUp", "interface", "isolation", "receive"];
+
+function updateProblem(feature) {
+  toggleAccordion(feature, problemIds);
+}
 
 function updateWhy(feature) {
-  var id = [
-    "whyReplacement",
-    "whySecurity",
-    "whyEncryption",
-    "whyDecentralization",
-  ];
-  for (var i = 0; i < id.length; i++) {
-    if (id[i] === feature) {
-      if (
-        document.getElementById(feature + "Icon").classList.contains("rotate")
-      ) {
-        document.getElementById(feature + "Icon").classList.add("revert");
-        document.getElementById(feature + "Icon").classList.remove("rotate");
-      } else {
-        document.getElementById(feature + "Icon").classList.add("rotate");
-        document.getElementById(feature + "Icon").classList.remove("revert");
-      }
-
-      continue;
-    } else {
-      document.getElementById(id[i]).classList.remove("show");
-      if (
-        document.getElementById(id[i] + "Icon").classList.contains("rotate")
-      ) {
-        document.getElementById(id[i] + "Icon").classList.remove("rotate");
-        document.getElementById(id[i] + "Icon").classList.add("revert");
-      }
-    }
-  }
+  toggleAccordion(feature, whyIds);
 }
 
 function Interoperability(feature) {
-  var id = ["signUp", "interface", "isolation", "receive"];
-  for (var i = 0; i < id.length; i++) {
-    if (id[i] === feature) {
-      if (
-        document.getElementById(feature + "Icon").classList.contains("rotate")
-      ) {
-        document.getElementById(feature + "Icon").classList.add("revert");
-        document.getElementById(feature + "Icon").classList.remove("rotate");
-      } else {
-        document.getElementById(feature + "Icon").classList.add("rotate");
-        document.getElementById(feature + "Icon").classList.remove("revert");
-      }
-
-      continue;
-    } else {
-      document.getElementById(id[i]).classList.remove("show");
-      if (
-        document.getElementById(id[i] + "Icon").classList.contains("rotate")
-      ) {
-        document.getElementById(id[i] + "Icon").classList.remove("rotate");
-        document.getElementById(id[i] + "Icon").classList.add("revert");
-      }
-    }
-  }
+  toggleAccordion(feature, interoperabilityIds);
 }

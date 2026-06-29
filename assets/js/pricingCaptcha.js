@@ -6,28 +6,17 @@
   };
 
   function onSubmit() {
-    return new Promise(function (resolve, reject) {
+    return new Promise(function (resolve) {
       if (response) {
         $("#pricing-form").ajaxSubmit({
           target: qf_results,
           dataType: "json",
-          success: function (data) {
-            var type =
-              data.result === "error" ? "alert-danger" : "alert-success";
-            qf_results
-              .removeClass("alert-danger alert-success")
-              .addClass("alert " + type)
-              .html("Thank you!")
-              .slideDown(1600);
-
-            if (data.result !== "error") {
-              grecaptcha.reset(pricingFormWidget);
-              $("#pricing-form")
-                .clearForm()
-                .find(".input-field")
-                .removeClass("input-focused");
-            }
-          },
+          success: createFormSubmitHandler(
+            "#pricing-form",
+            qf_results,
+            pricingFormWidget,
+            1600
+          ),
         });
       } else {
         qf_results
@@ -39,10 +28,8 @@
       resolve();
     });
   }
- 
 
   onLoad = function () {
-   
     pricingFormWidget = grecaptcha.render("pricing-form-captcha", {
       sitekey: "6Le9FxkbAAAAAFZoz7TzhkrXK0uuRaL2hUlVhMEa",
       callback: verifyCallback,
@@ -53,25 +40,6 @@
     console.log("pricingForm: jQuery Form or Form Validate not Defined.");
     return true;
   }
-  // ContactForm
-  var pricingForm = $("#pricing-form");
-  if (pricingForm.length > 0) {
-    var selectRec = pricingForm.find("select.required"),
-      qf_results = pricingForm.find(".form-results");
 
-    pricingForm.validate({
-      invalidHandler: function () {
-        qf_results.slideUp(800);
-      },
-      submitHandler: function (form) {
-        qf_results.slideUp(800);
-
-        onSubmit();
-      },
-    });
-    selectRec.on("change", function () {
-      $(this).valid();
-    });
-  }
-
+  var qf_results = setupFormValidation("#pricing-form", onSubmit, 800);
 })(jQuery);

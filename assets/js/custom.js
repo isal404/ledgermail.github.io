@@ -1,14 +1,20 @@
-// Toggle Customization and Commercialization [Image]
+/**
+ * Fade-swap the image source on an element.
+ *
+ * @param {string} selector - jQuery selector for the <img> element.
+ * @param {string} src      - New image source path.
+ */
+function swapImage(selector, src) {
+  $(selector).fadeOut(300, function () {
+    $(selector).attr("src", src);
+    $(selector).fadeIn(300);
+  });
+}
+
 function showCustomization() {
-    $('#cus-com-img').fadeOut(300, function () {
-        $('#cus-com-img').attr('src', 'images/customization.png')
-        $('#cus-com-img').fadeIn(300);
-    });
+  swapImage("#cus-com-img", "images/customization.png");
 }
 
 function showCommercialization() {
-    $('#cus-com-img').fadeOut(300, function () {
-        $('#cus-com-img').attr('src', 'images/commercialization.png')
-        $('#cus-com-img').fadeIn(300);
-    });
+  swapImage("#cus-com-img", "images/commercialization.png");
 }
