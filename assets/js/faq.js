@@ -11,7 +11,7 @@ $(document).ready(async function () {
   //   .children(".faq-answer")
   //   .slideDown(); //Remove this line if you dont want the first item to be opened automatically.
   await $(".faq-question").bind("click", function () {
-    console.log($(this));
+
     if ($(this).parent().hasClass("active")) {
       $(this).next().slideUp();
       $(this).parent().removeClass("active");
@@ -27,18 +27,19 @@ $(document).ready(async function () {
 function showQuestions(data) {
   let container = document.getElementById("container");
   let item = document.createElement("div");
-  item.innerHTML = `
-     
-        <h2 class="faq-question">
-          ${data.question}
-        </h2>
-        <div class="faq-answer">
-          <div>
-            ${data.answer}
-          </div>
-        </div>
-     
-    `;
+
+  let questionEl = document.createElement("h2");
+  questionEl.className = "faq-question";
+  questionEl.textContent = data.question;
+
+  let answerWrapper = document.createElement("div");
+  answerWrapper.className = "faq-answer";
+  let answerInner = document.createElement("div");
+  answerInner.textContent = data.answer;
+  answerWrapper.appendChild(answerInner);
+
+  item.appendChild(questionEl);
+  item.appendChild(answerWrapper);
   item.classList.add("faq-singular");
   container.appendChild(item);
 }

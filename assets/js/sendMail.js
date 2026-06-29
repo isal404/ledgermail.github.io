@@ -7,9 +7,9 @@ function sendEmail(e) {
   alertmessage.removeClass("show display").addClass("hide notDisplay");
   errormessage.removeClass("show display").addClass("hide notDisplay");
   var name = document.getElementById("preregister_name").value;
-  email = document.getElementById("preregister_email").value;
-  age = document.getElementById("preregister_age").value;
-  website = document.getElementById("preregister_website").value;
+  var email = document.getElementById("preregister_email").value;
+  var age = document.getElementById("preregister_age").value;
+  var website = document.getElementById("preregister_website").value;
 
   if (name != "" && ValidateEmail(email) && Number(age) > 17) {
     // if (name != "" && email != "" && Number(age) > 17) {

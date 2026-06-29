@@ -50,7 +50,7 @@
   };
 
   if (!$().validate || !$().ajaxSubmit) {
-    console.log("pricingForm: jQuery Form or Form Validate not Defined.");
+    // Form or Validate not loaded
     return true;
   }
   // ContactForm

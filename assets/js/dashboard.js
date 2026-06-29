@@ -4,10 +4,10 @@ document.getElementById("refresh").addEventListener("click", getData);
 async function getData() {
   document.getElementById("refresh").disabled = true;
   document.getElementById("refresh").style.color = "grey";
-  xmlHttp.open("GET", "http://pl-reg.herokuapp.com/user-count", false);
+  xmlHttp.open("GET", "https://pl-reg.herokuapp.com/user-count", false);
   xmlHttp.send(null);
 
-  //   data = await fetch("http://pl-reg.herokuapp.com/user-count", {
+  //   data = await fetch("https://pl-reg.herokuapp.com/user-count", {
   //     method: "GET",
 
   //     mode: "no-cors",

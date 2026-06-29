@@ -582,7 +582,7 @@
 			success: function (data) {
 				if (data['result'] != "success") {
 					//ERROR
-					console.log(data['msg']);
+					// subscribe error silenced
 					$(".subscribe-success").hide();
 					$(".subscribe-failed").show();
 				} else {
