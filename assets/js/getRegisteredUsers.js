@@ -4,7 +4,7 @@ document.getElementById("submitPassword").addEventListener("click", verifyUser);
 
 var xmlHttp = new XMLHttpRequest();
 let users = {};
-if (localStorage.getItem("key") === "pingalasoftwareAccess") {
+if (sessionStorage.getItem("authToken")) {
   fetchData();
   toggleClasess();
 }
@@ -17,19 +17,27 @@ async function fetchData() {
   );
   xmlHttp.send(null);
   users = await JSON.parse(xmlHttp.responseText);
-  document.getElementById("count").innerHTML = users.total;
+  document.getElementById("count").textContent = users.total;
   let row = document.getElementById("dataTable");
 
   for (let i = 0; i < users.total; i++) {
     let tr = document.createElement("tr");
 
-    tr.innerHTML = `
-    <td> ${i + 1}</td>
-    <td> ${users.data[i].name}</td>
-    <td> ${users.data[i].email}</td>
-    <td> ${users.data[i].age}</td>
-    <td> ${formatDate(new Date(users.data[i].time))}</td>
-   `;
+    var tdIndex = document.createElement("td");
+    tdIndex.textContent = i + 1;
+    var tdName = document.createElement("td");
+    tdName.textContent = users.data[i].name;
+    var tdEmail = document.createElement("td");
+    tdEmail.textContent = users.data[i].email;
+    var tdAge = document.createElement("td");
+    tdAge.textContent = users.data[i].age;
+    var tdTime = document.createElement("td");
+    tdTime.textContent = formatDate(new Date(users.data[i].time));
+    tr.appendChild(tdIndex);
+    tr.appendChild(tdName);
+    tr.appendChild(tdEmail);
+    tr.appendChild(tdAge);
+    tr.appendChild(tdTime);
     row.appendChild(tr);
   }
   row.innerHTML;
@@ -38,19 +46,41 @@ async function fetchData() {
 function verifyUser() {
   var username = document.getElementById("username").value;
   var password = document.getElementById("password").value;
-  if (username === "secretUser@pingala" && password === "Pingala@software.#") {
-    localStorage.setItem("key", "pingalasoftwareAccess");
-    fetchData();
-    toggleClasess();
-  } else {
+  if (!username || !password) {
     document.getElementById("message").innerText =
-      " wrong username or password";
+      " please enter username and password";
+    return;
   }
+
+  fetch("https://pl-reg.herokuapp.com/verify-admin", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username: username, password: password }),
+  })
+    .then(function (response) {
+      if (response.ok) {
+        return response.json();
+      }
+      throw new Error("Authentication failed");
+    })
+    .then(function (data) {
+      if (data && data.authenticated) {
+        sessionStorage.setItem("authToken", data.token);
+        fetchData();
+        toggleClasess();
+      } else {
+        document.getElementById("message").innerText =
+          " wrong username or password";
+      }
+    })
+    .catch(function () {
+      document.getElementById("message").innerText =
+        " wrong username or password";
+    });
 }
 
 function logOut() {
-  console.log(localStorage.getItem("key"));
-  localStorage.removeItem("key");
+  sessionStorage.removeItem("authToken");
   toggleClasess();
 }
 
