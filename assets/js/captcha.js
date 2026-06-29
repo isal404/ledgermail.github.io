@@ -27,6 +27,16 @@
                 .find(".input-field")
                 .removeClass("input-focused");
             }
+            resolve();
+          },
+          error: function (xhr, status, error) {
+            console.error("Contact form submission failed:", status, error);
+            qf_results
+              .removeClass("alert-danger alert-success")
+              .addClass("alert alert-danger")
+              .html("Submission failed. Please try again.")
+              .slideDown(1600);
+            reject(new Error("Form submission failed: " + status));
           },
         });
       } else {
@@ -35,8 +45,8 @@
           .addClass("alert alert-danger")
           .html("complete captcha")
           .slideDown(800);
+        resolve();
       }
-      resolve();
     });
   }
   var onSubmitPop = function (response) {
@@ -59,10 +69,21 @@
                 .find(".input-field")
                 .removeClass("input-focused");
             }
+            resolve();
+          },
+          error: function (xhr, status, error) {
+            console.error("Popup form submission failed:", status, error);
+            qf_results_p
+              .removeClass("alert-danger alert-success")
+              .addClass("alert alert-danger")
+              .html("Submission failed. Please try again.")
+              .slideDown(400);
+            reject(new Error("Popup form submission failed: " + status));
           },
         });
+      } else {
+        resolve();
       }
-      resolve();
     });
   };
 

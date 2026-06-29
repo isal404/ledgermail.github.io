@@ -1,10 +1,23 @@
 $(document).ready(async function () {
   await fetch("./assets/js/faqData.json")
-    .then((response) => response.json())
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error("Failed to load FAQ data: " + response.status);
+      }
+      return response.json();
+    })
     .then((data) => {
       Object.keys(data).map((key) => {
         showQuestions(data[key]);
       });
+    })
+    .catch((error) => {
+      console.error("Error loading FAQ data:", error);
+      var container = document.getElementById("container");
+      if (container) {
+        container.innerHTML =
+          '<p class="text-danger">Failed to load FAQ content. Please refresh the page.</p>';
+      }
     });
   // await $(".faqs-container .faq-singular:first-child")
   //   .addClass("active")

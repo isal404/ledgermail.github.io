@@ -27,33 +27,37 @@ function sendEmail(e) {
 
     fetch("https://pl-reg.herokuapp.com/", {
       method: "POST",
-      // mode: "no-cors",
       headers: {
         "Content-Type": "application/json",
-        // 'Content-Type': 'application/x-www-form-urlencoded',
       },
       body: JSON.stringify(data),
-    }).then((response) => {
-      if (response.status === 200) {
-        preregister.clearForm();
-        alertmessage
-          .removeClass("hide notDisplay")
-          .addClass("show display")
-          .slideDown(400);
+    })
+      .then((response) => {
+        if (response.status === 200) {
+          preregister.clearForm();
+          alertmessage
+            .removeClass("hide notDisplay")
+            .addClass("show display")
+            .slideDown(400);
+        } else {
+          console.error("Registration failed with status: " + response.status);
+          errormessage
+            .removeClass("hide notDisplay")
+            .addClass("show display")
+            .slideDown(400);
+        }
         document.getElementById("submit-preregister").disabled = false;
         document.getElementById("submit-preregister").style.color = "white";
-      } else if (response.status === 502) {
+      })
+      .catch((error) => {
+        console.error("Registration request failed:", error);
         errormessage
           .removeClass("hide notDisplay")
           .addClass("show display")
           .slideDown(400);
         document.getElementById("submit-preregister").disabled = false;
         document.getElementById("submit-preregister").style.color = "white";
-      }
-    });
-    // .error((error) => {
-    //   console.log(error);
-    // });
+      });
   }
 
   setTimeout(() => {
