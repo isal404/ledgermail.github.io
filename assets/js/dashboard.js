@@ -1,28 +1,34 @@
-var xmlHttp = new XMLHttpRequest();
 document.getElementById("refresh").addEventListener("click", getData);
 
 async function getData() {
-  document.getElementById("refresh").disabled = true;
-  document.getElementById("refresh").style.color = "grey";
-  xmlHttp.open("GET", "http://pl-reg.herokuapp.com/user-count", false);
-  xmlHttp.send(null);
+  var refreshBtn = document.getElementById("refresh");
+  refreshBtn.disabled = true;
+  refreshBtn.style.color = "grey";
 
-  //   data = await fetch("http://pl-reg.herokuapp.com/user-count", {
-  //     method: "GET",
+  try {
+    var response = await fetch("https://pl-reg.herokuapp.com/user-count", {
+      method: "GET",
+    });
 
-  //     mode: "no-cors",
-  //   });
-  //   console.log(
-  //     "🚀 ~ file: dashboard.js ~ line 6 ~ getData ~ xmlHttp.responseText",
-  //     data
-  //   );
-  // count = await JSON.parse(xmlHttp.responseText);
-  let x = 0;
-  x = await JSON.parse(xmlHttp.responseText);
-  if (await x) {
-    document.getElementById("totalSignups").innerHTML = x.totalRegistrations;
-    document.getElementById("refresh").disabled = false;
-    document.getElementById("refresh").style.color = "white";
+    if (!response.ok) {
+      throw new Error("Server responded with status: " + response.status);
+    }
+
+    var data = await response.json();
+    if (data && data.totalRegistrations !== undefined) {
+      document.getElementById("totalSignups").innerHTML = data.totalRegistrations;
+    } else {
+      console.error("Unexpected response format:", data);
+    }
+  } catch (error) {
+    console.error("Failed to fetch user count:", error);
+    var totalSignups = document.getElementById("totalSignups");
+    if (totalSignups) {
+      totalSignups.innerHTML = "Error loading data";
+    }
+  } finally {
+    refreshBtn.disabled = false;
+    refreshBtn.style.color = "white";
   }
 }
 

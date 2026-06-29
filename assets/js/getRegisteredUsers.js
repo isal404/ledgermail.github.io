@@ -2,7 +2,6 @@ document.getElementById("download").addEventListener("click", DownloadJsonData);
 document.getElementById("logout").addEventListener("click", logOut);
 document.getElementById("submitPassword").addEventListener("click", verifyUser);
 
-var xmlHttp = new XMLHttpRequest();
 let users = {};
 if (localStorage.getItem("key") === "pingalasoftwareAccess") {
   fetchData();
@@ -10,29 +9,45 @@ if (localStorage.getItem("key") === "pingalasoftwareAccess") {
 }
 
 async function fetchData() {
-  xmlHttp.open(
-    "GET",
-    "https://pl-reg.herokuapp.com/ledgermail-pre-registrations",
-    false
-  );
-  xmlHttp.send(null);
-  users = await JSON.parse(xmlHttp.responseText);
-  document.getElementById("count").innerHTML = users.total;
-  let row = document.getElementById("dataTable");
+  try {
+    var response = await fetch(
+      "https://pl-reg.herokuapp.com/ledgermail-pre-registrations",
+      { method: "GET" }
+    );
 
-  for (let i = 0; i < users.total; i++) {
-    let tr = document.createElement("tr");
+    if (!response.ok) {
+      throw new Error("Server responded with status: " + response.status);
+    }
 
-    tr.innerHTML = `
-    <td> ${i + 1}</td>
-    <td> ${users.data[i].name}</td>
-    <td> ${users.data[i].email}</td>
-    <td> ${users.data[i].age}</td>
-    <td> ${formatDate(new Date(users.data[i].time))}</td>
-   `;
-    row.appendChild(tr);
+    users = await response.json();
+
+    if (!users || !users.data || !Array.isArray(users.data)) {
+      throw new Error("Unexpected response format");
+    }
+
+    document.getElementById("count").innerHTML = users.total;
+    let row = document.getElementById("dataTable");
+
+    for (let i = 0; i < users.total; i++) {
+      if (!users.data[i]) continue;
+      let tr = document.createElement("tr");
+
+      tr.innerHTML = `
+      <td> ${i + 1}</td>
+      <td> ${users.data[i].name || ""}</td>
+      <td> ${users.data[i].email || ""}</td>
+      <td> ${users.data[i].age || ""}</td>
+      <td> ${users.data[i].time ? formatDate(new Date(users.data[i].time)) : ""}</td>
+     `;
+      row.appendChild(tr);
+    }
+  } catch (error) {
+    console.error("Failed to fetch registered users:", error);
+    var countEl = document.getElementById("count");
+    if (countEl) {
+      countEl.innerHTML = "Error loading data";
+    }
   }
-  row.innerHTML;
 }
 
 function verifyUser() {

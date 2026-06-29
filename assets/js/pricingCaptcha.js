@@ -27,6 +27,16 @@
                 .find(".input-field")
                 .removeClass("input-focused");
             }
+            resolve();
+          },
+          error: function (xhr, status, error) {
+            console.error("Pricing form submission failed:", status, error);
+            qf_results
+              .removeClass("alert-danger alert-success")
+              .addClass("alert alert-danger")
+              .html("Submission failed. Please try again.")
+              .slideDown(1600);
+            reject(new Error("Pricing form submission failed: " + status));
           },
         });
       } else {
@@ -35,8 +45,8 @@
           .addClass("alert alert-danger")
           .html("complete captcha")
           .slideDown(800);
+        resolve();
       }
-      resolve();
     });
   }
  

@@ -358,6 +358,10 @@
 							var type = (data.result === 'error') ? 'alert-danger' : 'alert-success';
 							sf_results.removeClass('alert-danger alert-success').addClass('alert ' + type).html(data.message).slideDown(400);
 							if (data.result !== 'error') { $(form).clearForm(); }
+						},
+						error: function (xhr, status, error) {
+							console.error("Subscribe form submission failed:", status, error);
+							sf_results.removeClass('alert-danger alert-success').addClass('alert alert-danger').html('Submission failed. Please try again.').slideDown(400);
 						}
 					});
 				}
@@ -581,14 +585,18 @@
 			contentType: "application/json; charset=utf-8",
 			success: function (data) {
 				if (data['result'] != "success") {
-					//ERROR
-					console.log(data['msg']);
+					console.error("Subscription failed:", data['msg']);
 					$(".subscribe-success").hide();
 					$(".subscribe-failed").show();
 				} else {
 					$(".subscribe-failed").hide();
 					$(".subscribe-success").show();
 				}
+			},
+			error: function (xhr, status, error) {
+				console.error("Subscription request failed:", status, error);
+				$(".subscribe-success").hide();
+				$(".subscribe-failed").show();
 			}
 		});
 	});
